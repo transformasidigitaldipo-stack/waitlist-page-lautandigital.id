@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!--
+    Waitlist Admin Panel
+    Created by: lautandigital.id
+    Website: https://lautandigital.id
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &mdash; Waitlist Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="js-sidebar" aria-label="Sidebar navigation">
+    <div class="sidebar__header">
+      <a href="#" class="sidebar__logo">
+        <span class="sidebar__logo-icon" aria-hidden="true">&#9670;</span>
+        <span class="sidebar__logo-name">AppName</span>
+      </a>
+      <button class="sidebar__close" id="js-sidebar-close" aria-label="Tutup sidebar">
+        &#10005;
+      </button>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Admin navigation">
+      <span class="sidebar__group-label">Menu Utama</span>
+      <ul role="list">
+        <li>
+          <a href="#" class="sidebar__link sidebar__link--active" data-page="dashboard" aria-current="page">
+            <span class="sidebar__link-icon" aria-hidden="true">&#9678;</span>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar__link" data-page="waitlist">
+            <span class="sidebar__link-icon" aria-hidden="true">&#128101;</span>
+            Waitlist
+            <span class="sidebar__badge" id="js-nav-badge">2,847</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar__link" data-page="analytics">
+            <span class="sidebar__link-icon" aria-hidden="true">&#128200;</span>
+            Analitik
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar__link" data-page="broadcast">
+            <span class="sidebar__link-icon" aria-hidden="true">&#128231;</span>
+            Broadcast
+          </a>
+        </li>
+      </ul>
+
+      <span class="sidebar__group-label">Pengaturan</span>
+      <ul role="list">
+        <li>
+          <a href="#" class="sidebar__link" data-page="settings">
+            <span class="sidebar__link-icon" aria-hidden="true">&#9881;</span>
+            Pengaturan
+          </a>
+        </li>
+        <li>
+          <a href="../index.html" class="sidebar__link" target="_blank">
+            <span class="sidebar__link-icon" aria-hidden="true">&#128279;</span>
+            Lihat Halaman
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar__footer">
+      <img src="https://i.pravatar.cc/36?img=3" alt="" class="sidebar__avatar" width="36" height="36" />
+      <div class="sidebar__user">
+        <span class="sidebar__user-name">Admin</span>
+        <span class="sidebar__user-email">admin@appname.com</span>
+      </div>
+      <button class="sidebar__logout" aria-label="Logout" title="Logout">&#8594;</button>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay hidden" id="js-sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="admin-layout">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="topbar__menu-btn" id="js-menu-btn" aria-label="Toggle sidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar__breadcrumb">
+          <span id="js-page-title">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <div class="topbar__search">
+          <span class="topbar__search-icon" aria-hidden="true">&#128269;</span>
+          <input
+            type="search"
+            id="js-global-search"
+            class="topbar__search-input"
+            placeholder="Cari nama atau email..."
+            aria-label="Cari pendaftar"
+          />
+        </div>
+        <button class="topbar__notif" aria-label="Notifikasi" id="js-notif-btn">
+          &#128276;
+          <span class="topbar__notif-dot" aria-hidden="true"></span>
+        </button>
+        <img src="https://i.pravatar.cc/32?img=3" alt="Admin" class="topbar__avatar" width="32" height="32" />
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="main-content" id="js-main-content">
+
+      <!-- ===================================
+           PAGE: DASHBOARD
+           =================================== -->
+      <section class="page active" id="page-dashboard" aria-label="Dashboard">
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Ringkasan performa waitlist Anda hari ini.</p>
+          </div>
+          <button class="btn btn--primary btn--sm" id="js-export-btn">
+            &#8595; Export CSV
+          </button>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stat-cards">
+
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <span class="stat-card__label">Total Pendaftar</span>
+              <span class="stat-card__icon stat-card__icon--purple" aria-hidden="true">&#128101;</span>
+            </div>
+            <p class="stat-card__value" id="js-stat-total">2,847</p>
+            <p class="stat-card__trend stat-card__trend--up">
+              <span aria-hidden="true">&#8593;</span> +124 minggu ini
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <span class="stat-card__label">Daftar Hari Ini</span>
+              <span class="stat-card__icon stat-card__icon--green" aria-hidden="true">&#9989;</span>
+            </div>
+            <p class="stat-card__value" id="js-stat-today">38</p>
+            <p class="stat-card__trend stat-card__trend--up">
+              <span aria-hidden="true">&#8593;</span> +12% dari kemarin
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <span class="stat-card__label">Conversion Rate</span>
+              <span class="stat-card__icon stat-card__icon--blue" aria-hidden="true">&#128200;</span>
+            </div>
+            <p class="stat-card__value">6.4%</p>
+            <p class="stat-card__trend stat-card__trend--down">
+              <span aria-hidden="true">&#8595;</span> -0.8% dari minggu lalu
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__header">
+              <span class="stat-card__label">Referral Aktif</span>
+              <span class="stat-card__icon stat-card__icon--orange" aria-hidden="true">&#128279;</span>
+            </div>
+            <p class="stat-card__value">312</p>
+            <p class="stat-card__trend stat-card__trend--up">
+              <span aria-hidden="true">&#8593;</span> +28 baru
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Chart + Source breakdown -->
+        <div class="dashboard-grid">
+
+          <!-- Signup chart -->
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Pendaftar per Hari</h2>
+              <div class="card__tabs" role="tablist" aria-label="Rentang waktu">
+                <button role="tab" aria-selected="false" class="card__tab" data-range="7">7H</button>
+                <button role="tab" aria-selected="true"  class="card__tab card__tab--active" data-range="14">14H</button>
+                <button role="tab" aria-selected="false" class="card__tab" data-range="30">30H</button>
+              </div>
+            </div>
+            <div class="chart-wrapper" aria-label="Bar chart pendaftar per hari">
+              <canvas id="js-chart" height="220"></canvas>
+            </div>
+          </div>
+
+          <!-- Traffic source -->
+          <div class="card">
+            <h2 class="card__title">Sumber Trafik</h2>
+            <ul class="source-list" role="list">
+              <li class="source-item">
+                <div class="source-item__info">
+                  <span class="source-item__dot" style="--c:#7c6aff" aria-hidden="true"></span>
+                  <span>Organik</span>
+                </div>
+                <div class="source-item__bar-wrap">
+                  <div class="source-item__bar" style="--w:62%" aria-label="62%"></div>
+                </div>
+                <span class="source-item__pct">62%</span>
+              </li>
+              <li class="source-item">
+                <div class="source-item__info">
+                  <span class="source-item__dot" style="--c:#ff6ab0" aria-hidden="true"></span>
+                  <span>Social Media</span>
+                </div>
+                <div class="source-item__bar-wrap">
+                  <div class="source-item__bar" style="--w:21%;--c:#ff6ab0" aria-label="21%"></div>
+                </div>
+                <span class="source-item__pct">21%</span>
+              </li>
+              <li class="source-item">
+                <div class="source-item__info">
+                  <span class="source-item__dot" style="--c:#34d399" aria-hidden="true"></span>
+                  <span>Referral</span>
+                </div>
+                <div class="source-item__bar-wrap">
+                  <div class="source-item__bar" style="--w:11%;--c:#34d399" aria-label="11%"></div>
+                </div>
+                <span class="source-item__pct">11%</span>
+              </li>
+              <li class="source-item">
+                <div class="source-item__info">
+                  <span class="source-item__dot" style="--c:#fbbf24" aria-hidden="true"></span>
+                  <span>Email</span>
+                </div>
+                <div class="source-item__bar-wrap">
+                  <div class="source-item__bar" style="--w:6%;--c:#fbbf24" aria-label="6%"></div>
+                </div>
+                <span class="source-item__pct">6%</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Recent signups -->
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Pendaftar Terbaru</h2>
+            <button class="btn btn--ghost btn--sm" data-page="waitlist" id="js-view-all">
+              Lihat Semua &#8594;
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="js-recent-table" aria-label="Tabel pendaftar terbaru">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Nama</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Sumber</th>
+                  <th scope="col">Waktu Daftar</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="js-recent-tbody">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================
+           PAGE: WAITLIST
+           =================================== -->
+      <section class="page" id="page-waitlist" aria-label="Waitlist management" hidden>
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Daftar Waitlist</h1>
+            <p class="page-subtitle" id="js-wl-count-label">Menampilkan 2,847 pendaftar</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--outline btn--sm" id="js-bulk-delete" disabled aria-disabled="true">
+              Hapus Terpilih
+            </button>
+            <button class="btn btn--primary btn--sm" id="js-export-btn-2">
+              &#8595; Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar card">
+          <div class="toolbar__search">
+            <span aria-hidden="true">&#128269;</span>
+            <input
+              type="search"
+              id="js-wl-search"
+              class="toolbar__input"
+              placeholder="Cari nama atau email..."
+              aria-label="Cari di waitlist"
+            />
+          </div>
+          <div class="toolbar__filters">
+            <select id="js-filter-status" class="toolbar__select" aria-label="Filter status">
+              <option value="">Semua Status</option>
+              <option value="waiting">Menunggu</option>
+              <option value="approved">Disetujui</option>
+              <option value="invited">Diundang</option>
+            </select>
+            <select id="js-filter-source" class="toolbar__select" aria-label="Filter sumber">
+              <option value="">Semua Sumber</option>
+              <option value="Organik">Organik</option>
+              <option value="Social Media">Social Media</option>
+              <option value="Referral">Referral</option>
+              <option value="Email">Email</option>
+            </select>
+            <button class="btn btn--ghost btn--sm" id="js-filter-reset">Reset</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <div class="table-wrap">
+            <table class="data-table" id="js-wl-table" aria-label="Tabel waitlist lengkap">
+              <thead>
+                <tr>
+                  <th scope="col" style="width:40px;">
+                    <input type="checkbox" id="js-check-all" aria-label="Pilih semua" />
+                  </th>
+                  <th scope="col" class="sortable" data-sort="position" tabindex="0">
+                    # <span class="sort-icon" aria-hidden="true">&#8597;</span>
+                  </th>
+                  <th scope="col" class="sortable" data-sort="name" tabindex="0">
+                    Nama <span class="sort-icon" aria-hidden="true">&#8597;</span>
+                  </th>
+                  <th scope="col" class="sortable" data-sort="email" tabindex="0">
+                    Email <span class="sort-icon" aria-hidden="true">&#8597;</span>
+                  </th>
+                  <th scope="col">Sumber</th>
+                  <th scope="col" class="sortable" data-sort="date" tabindex="0">
+                    Tanggal <span class="sort-icon" aria-hidden="true">&#8597;</span>
+                  </th>
+                  <th scope="col">Status</th>
+                  <th scope="col" style="width:80px;"></th>
+                </tr>
+              </thead>
+              <tbody id="js-wl-tbody">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="js-pagination" aria-label="Pagination">
+            <span class="pagination__info" id="js-page-info">Menampilkan 1–20 dari 2,847</span>
+            <div class="pagination__controls">
+              <button class="pagination__btn" id="js-prev" aria-label="Halaman sebelumnya" disabled>&#8592;</button>
+              <div class="pagination__pages" id="js-page-numbers" role="list"></div>
+              <button class="pagination__btn" id="js-next" aria-label="Halaman berikutnya">&#8594;</button>
+            </div>
+            <select class="toolbar__select" id="js-per-page" aria-label="Baris per halaman">
+              <option value="10">10 / hal</option>
+              <option value="20" selected>20 / hal</option>
+              <option value="50">50 / hal</option>
+            </select>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================
+           PAGE: ANALYTICS (placeholder)
+           =================================== -->
+      <section class="page" id="page-analytics" aria-label="Analitik" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Analitik</h1>
+            <p class="page-subtitle">Data tren pendaftaran waitlist.</p>
+          </div>
+        </div>
+        <div class="placeholder-page">
+          <span class="placeholder-page__icon" aria-hidden="true">&#128200;</span>
+          <h2>Segera Hadir</h2>
+          <p>Halaman analitik sedang dalam pengembangan.</p>
+        </div>
+      </section>
+
+      <!-- ===================================
+           PAGE: BROADCAST (placeholder)
+           =================================== -->
+      <section class="page" id="page-broadcast" aria-label="Broadcast email" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Broadcast Email</h1>
+            <p class="page-subtitle">Kirim email ke seluruh daftar waitlist.</p>
+          </div>
+        </div>
+
+        <div class="card broadcast-form">
+          <div class="form-group">
+            <label class="form-label" for="bc-subject">Subjek Email</label>
+            <input type="text" id="bc-subject" class="form-input" placeholder="Masukkan subjek..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bc-preview">Preview Text</label>
+            <input type="text" id="bc-preview" class="form-input" placeholder="Teks singkat yang muncul di inbox..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bc-body">Isi Email</label>
+            <textarea id="bc-body" class="form-input form-textarea" rows="8" placeholder="Tulis isi email di sini..."></textarea>
+          </div>
+          <div class="broadcast-form__footer">
+            <span class="form-note">Email akan dikirim ke <strong id="bc-count">2,847</strong> pendaftar.</span>
+            <div>
+              <button class="btn btn--outline btn--sm">Preview</button>
+              <button class="btn btn--primary btn--sm" id="js-send-broadcast">Kirim Sekarang</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================
+           PAGE: SETTINGS (placeholder)
+           =================================== -->
+      <section class="page" id="page-settings" aria-label="Pengaturan" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Pengaturan</h1>
+            <p class="page-subtitle">Konfigurasi waitlist dan akun admin.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card">
+            <h2 class="card__title">Waitlist</h2>
+            <div class="settings-list">
+              <div class="setting-item">
+                <div>
+                  <p class="setting-item__label">Status Waitlist</p>
+                  <p class="setting-item__desc">Aktifkan atau nonaktifkan pendaftaran baru.</p>
+                </div>
+                <label class="toggle" aria-label="Toggle status waitlist">
+                  <input type="checkbox" checked id="toggle-active" />
+                  <span class="toggle__track"><span class="toggle__thumb"></span></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div>
+                  <p class="setting-item__label">Konfirmasi Email Otomatis</p>
+                  <p class="setting-item__desc">Kirim email konfirmasi setelah pendaftaran.</p>
+                </div>
+                <label class="toggle" aria-label="Toggle konfirmasi email">
+                  <input type="checkbox" checked id="toggle-email" />
+                  <span class="toggle__track"><span class="toggle__thumb"></span></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div>
+                  <p class="setting-item__label">Fitur Referral</p>
+                  <p class="setting-item__desc">Izinkan pengguna mendapat posisi lebih cepat via referral.</p>
+                </div>
+                <label class="toggle" aria-label="Toggle fitur referral">
+                  <input type="checkbox" id="toggle-referral" />
+                  <span class="toggle__track"><span class="toggle__thumb"></span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title">Akun Admin</h2>
+            <div class="settings-list">
+              <div class="form-group">
+                <label class="form-label" for="s-name">Nama</label>
+                <input type="text" id="s-name" class="form-input" value="Admin" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-email">Email</label>
+                <input type="email" id="s-email" class="form-input" value="admin@appname.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-pass">Password Baru</label>
+                <input type="password" id="s-pass" class="form-input" placeholder="Biarkan kosong jika tidak diubah" />
+              </div>
+              <button class="btn btn--primary btn--sm">Simpan Perubahan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /.admin-layout -->
+
+  <!-- ===== DETAIL MODAL ===== -->
+  <div class="modal-backdrop hidden" id="js-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-title">Detail Pendaftar</h2>
+        <button class="modal__close" id="js-modal-close" aria-label="Tutup modal">&#10005;</button>
+      </div>
+      <div class="modal__body" id="js-modal-body">
+        <!-- filled by JS -->
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--outline btn--sm" id="js-modal-delete">Hapus</button>
+        <div>
+          <button class="btn btn--ghost btn--sm" id="js-modal-close-2">Tutup</button>
+          <button class="btn btn--primary btn--sm" id="js-modal-approve">Setujui &amp; Undang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast-container" id="js-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
